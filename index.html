@@ -10,43 +10,43 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f6f1,#19221f);--panel:light-dark(#fffef9,#202b27);--ink:light-dark(#33443d,#c2d1c9);--word:light-dark(#101c16,#f5fbf7);--muted:light-dark(#65716b,#b0bfb6);--line:light-dark(#dadfd6,#3b4b43);--accent:light-dark(#215f50,#a3ddc3);--on:light-dark(#fffef9,#142f23);--shade:light-dark(#eef1eb,#293b31);--link:light-dark(#275f7a,#a4cde2)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
-main{max-width:1000px;margin:clamp(12px,4vw,42px) auto;padding:0 clamp(12px,3vw,24px)}
-.controls{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 9px}
-.search{display:flex;gap:10px;align-items:center;padding:3px 14px;border:1px solid var(--line);background:var(--panel);border-radius:10px}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
+main{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1.5vw,20px) 14px}
+.controls{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
+.search{display:flex;gap:7px;align-items:center;padding:0 10px;border:1px solid var(--line);background:var(--panel);border-radius:7px}
 .search:focus-within{outline:2px solid var(--accent);outline-offset:1px}
-.search span{color:var(--muted);font-size:22px}
-input{min-width:0;width:100%;flex:1;min-height:42px;border:0;background:none;outline:none;color:var(--ink);font:inherit;font-size:16px}
+.search span{color:var(--muted);font-size:18px}
+input{min-width:0;width:100%;flex:1;min-height:33px;border:0;background:none;outline:none;color:var(--ink);font:inherit;font-size:16px}
 #total{color:var(--muted);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:11px 0}
-button{min-width:0;border:0;background:var(--shade);color:var(--ink);border-radius:7px;padding:8px 4px;min-height:44px;font:inherit;cursor:pointer}
+.index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:5px 0}
+button{min-width:0;border:0;background:var(--shade);color:var(--ink);border-radius:5px;padding:4px;min-height:32px;font:inherit;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
 button[aria-pressed=true]{background:var(--accent);color:var(--on)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.index button{display:flex;align-items:center;justify-content:center;gap:8px}
-.index strong{font:400 16px/1.3 "Yu Mincho","Hiragino Mincho ProN",serif}
-.index small{font-size:12px;font-variant-numeric:tabular-nums}
-.filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.filters button{padding:7px 13px;font-size:12px}
-#status{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-.entries{border:1px solid var(--line);border-radius:10px 10px 0 0;background:var(--panel);overflow:hidden}
-article{display:grid;grid-template-columns:minmax(170px,29%) minmax(0,1fr);gap:14px;padding:12px 18px;border-top:1px solid var(--line);overflow-wrap:anywhere}
-article:first-of-type{border-top:none}
-.entry-head h2{font:800 17px/1.4 system-ui,-apple-system,"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--word);margin:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.index button{display:flex;align-items:center;justify-content:center;gap:5px}
+.index strong{font:400 14px/1.2 "Yu Mincho","Hiragino Mincho ProN",serif}
+.index small{font-size:10px;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.filters button{padding:4px 8px;font-size:11px}
+#status{margin-left:auto;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.entries{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+article{min-width:0;padding:7px 10px;background:var(--panel);overflow-wrap:anywhere}
+.entry-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin-bottom:2px}
+.entry-head h2{font:800 16px/1.35 system-ui,-apple-system,"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--word);margin:0;min-width:0}
 p{margin:0}
-.reading{color:var(--muted);font-size:11px;line-height:1.45;margin-top:3px}
-.details p{margin:0 0 5px;line-height:1.65}
-a{color:var(--link);font-size:12px;text-underline-offset:3px}
-.details>a{color:var(--accent);font-size:11px;text-decoration:none}
+.reading{color:var(--muted);font-size:11px;line-height:1.35;min-width:0}
+.details p{display:inline;line-height:1.55}
+a{color:var(--link);font-size:11px;text-underline-offset:2px}
+.details>a{color:var(--accent);font-size:10px;text-decoration:none;margin-left:6px;white-space:nowrap}
 .details>a:hover{text-decoration:underline}
-#empty{margin:0;padding:32px;text-align:center;color:var(--muted)}
-#pager{display:flex;justify-content:center;align-items:center;padding:17px;gap:16px;background:var(--panel);border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px}
-#pager button{padding:8px 13px}
-#page{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#empty{grid-column:1/-1;margin:0;padding:24px;text-align:center;color:var(--muted);background:var(--panel)}
 [hidden]{display:none!important}
-@media(max-width:580px){article{grid-template-columns:1fr;gap:5px;padding:10px 13px}.index button{gap:4px}.index small{font-size:11px}.index strong{font-size:15px}.search{padding:3px 9px}.search span[aria-hidden]{display:none}.filters button{padding:5px 9px}.entries{border-radius:8px 8px 0 0}.controls{padding:8px 0 6px}}
-@media(max-height:570px){.controls{position:static}}
-@media print{.controls,#pager{display:none!important}article[hidden]{display:grid!important}.entries{border:none}article{break-inside:avoid}}
+@media(min-width:730px){.index{grid-template-columns:repeat(10,minmax(0,1fr))}.entries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){.entries{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){.search span[aria-hidden]{display:none}.index button{gap:4px}.entry-head h2{font-size:15px}.filters button{padding:4px 6px}article{padding:6px 9px}}
+@media(pointer:coarse){button{min-height:36px}}
+@media(max-height:420px){.controls{position:static}}
+@media print{.controls{display:none!important}.entries{grid-template-columns:1fr;border:none}article[hidden]{display:block!important}article{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -57,6 +57,8 @@ a{color:var(--link);font-size:12px;text-underline-offset:3px}
   <nav class="filters" aria-label="表示範囲">
     <button type="button" data-filter="recent">最近の追加（13語）</button>
     <button type="button" data-filter="all">すべて表示</button>
+    <button type="button" id="shuffle" title="表示順をランダムに入れ替える">シャッフル</button>
+    <button type="button" id="reset-order" hidden>五十音順に戻す</button>
     <span id="status" aria-live="polite" role="status"></span>
   </nav>
 </section>
@@ -233,16 +235,14 @@ a{color:var(--link);font-size:12px;text-underline-offset:3px}
 <article data-group="ら" data-recent="0"><div class="entry-head"><h2>論語読みの論語知らず</h2><p class="reading">ろんごよみのろんごしらず</p></div><div class="details"><p>『論語』を読んで知識を得ても、その教えの本質を理解せず実践しないこと。知識ばかりで実行が伴わない人への戒め。</p><a href="https://ja.wikipedia.org/wiki/Special:Search?search=%E8%AB%96%E8%AA%9E%E8%AA%AD%E3%81%BF%E3%81%AE%E8%AB%96%E8%AA%9E%E7%9F%A5%E3%82%89%E3%81%9A" rel="noopener noreferrer" target="_blank">Wikipedia ↗</a></div></article>
 <p id="empty" hidden>一致する言葉がありません。</p>
 </div>
-<nav id="pager" aria-label="ページ切り替え" hidden><button type="button" id="prev">‹ 前へ</button><span id="page"></span><button type="button" id="next">次へ ›</button></nav>
 </main>
 <script>
 (()=>{
-const root=document.querySelector('main'),articles=[...root.querySelectorAll('article')],q=root.querySelector('#query');
+const root=document.querySelector('main'),entries=root.querySelector('.entries'),articles=[...root.querySelectorAll('article')],q=root.querySelector('#query');
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・、,。()「」]/g,'');
 const searchable=new Map(articles.map(a=>[a,normalize(a.textContent)]));
-const index=root.querySelector('.index'),total=root.querySelector('#status'),pageText=root.querySelector('#page'),prev=root.querySelector('#prev'),next=root.querySelector('#next'),empty=root.querySelector('#empty'),pager=root.querySelector('#pager');
-let selected='recent',page=0;
-const pageSize=12;
+const index=root.querySelector('.index'),total=root.querySelector('#status'),empty=root.querySelector('#empty'),reset=root.querySelector('#reset-order');
+let selected='all';
 for(const kana of 'あかさたなはまやらわ'){
   const n=articles.filter(a=>a.dataset.group===kana).length,button=document.createElement('button');
   button.type='button';button.dataset.filter=kana;button.disabled=!n;button.setAttribute('aria-label',kana+'行 '+n+'語');
@@ -251,15 +251,19 @@ for(const kana of 'あかさたなはまやらわ'){
 const filters=[...root.querySelectorAll('button[data-filter]')];
 function render(){
   const term=normalize(q.value),results=articles.filter(a=>term?searchable.get(a).includes(term):selected==='all'||(selected==='recent'?a.dataset.recent==='1':a.dataset.group===selected));
-  const count=results.length,maxPage=Math.max(0,Math.ceil(count/pageSize)-1);page=Math.min(page,maxPage);
-  const visible=new Set(results.slice(page*pageSize,(page+1)*pageSize));articles.forEach(a=>a.hidden=!visible.has(a));
+  const visible=new Set(results);articles.forEach(a=>a.hidden=!visible.has(a));
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));
-  total.textContent=count+'語';pageText.textContent=(page+1)+' / '+(maxPage+1);prev.disabled=page===0;next.disabled=page===maxPage;pager.hidden=maxPage===0;empty.hidden=count!==0;
+  total.textContent=results.length+'語';empty.hidden=results.length!==0;
 }
-filters.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;q.value='';page=0;render();window.scrollTo({top:0,behavior:'instant'});}));
-q.addEventListener('input',()=>{selected='all';page=0;render()});
-prev.addEventListener('click',()=>{page--;render();window.scrollTo({top:0,behavior:'instant'})});
-next.addEventListener('click',()=>{page++;render();window.scrollTo({top:0,behavior:'instant'})});
+function toTop(){window.scrollTo({top:0,behavior:'instant'})}
+filters.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;q.value='';render();toTop()}));
+q.addEventListener('input',()=>{selected='all';render()});
+function arrange(order){const fragment=document.createDocumentFragment();order.forEach(a=>fragment.append(a));entries.insertBefore(fragment,empty)}
+root.querySelector('#shuffle').addEventListener('click',()=>{
+  const order=articles.slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  arrange(order);reset.hidden=false;render();toTop();
+});
+reset.addEventListener('click',()=>{arrange(articles);reset.hidden=true;render();toTop()});
 root.querySelector('.controls').hidden=false;render();
 })();
 </script>
