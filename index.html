@@ -47,11 +47,40 @@ a{color:var(--link);font-size:11px;text-underline-offset:2px}
 @media(pointer:coarse){button{min-height:36px}}
 @media(max-height:420px){.controls{position:static}}
 @media print{.controls{display:none!important}.entries{grid-template-columns:1fr;border:none}article[hidden]{display:block!important}article{break-inside:avoid}}
+
+/* Shared bilingual dictionary */
+.language-tabs{display:flex;gap:3px;margin-bottom:5px;background:var(--shade);padding:3px;border-radius:7px}
+.language-tabs button{flex:1;min-height:31px;padding:4px 8px;font-size:12px;background:transparent}
+.language-tabs button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.tab-count{font-size:10px;opacity:.85;margin-left:5px}
+.index.english-index{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+.english-index button{min-height:27px;gap:2px;padding:2px;font-size:11px}
+.english-index strong{font:500 12px/1.2 system-ui,sans-serif}
+.english-index small{font-size:9px}
+.english-entry .entry-head{gap:4px;margin-bottom:3px}
+.english-entry .entry-head h2{display:inline}
+.english-entry .translation{margin:1px 0 4px;line-height:1.5}
+.english-entry .translation a{margin-left:5px;font-size:10px}
+.english-entry .term-block+.term-block{margin-top:5px;padding-top:5px;border-top:1px solid var(--line)}
+.example-list{margin-top:4px;border-left:2px solid var(--line);padding-left:7px}
+.example{margin:3px 0;line-height:1.45}
+.example-en{font-size:12px;color:var(--ink)}
+.example-ja{font-size:11px;color:var(--muted)}
+.speak{display:inline-flex;vertical-align:middle;align-items:center;gap:3px;padding:2px 5px;min-height:25px;margin-left:3px;font-size:10px;color:var(--accent);background:var(--shade);white-space:nowrap}
+.speak svg{width:13px;height:13px;flex-shrink:0}
+.speak.compact{padding:2px 4px;min-height:23px}
+.speech-status{font-size:11px;color:var(--muted);margin-top:4px}
+.english-entry .usage-note{font-size:12px;margin-top:5px;padding:4px 6px;background:var(--shade);border-radius:4px}
+@media(min-width:730px){.index.english-index{grid-template-columns:repeat(13,minmax(0,1fr))}}
+@media(min-width:1100px){.index.english-index{grid-template-columns:repeat(26,minmax(0,1fr))}}
+@media(pointer:coarse){.speak,.speak.compact{min-height:30px}}
+@media print{.speak{display:none!important}}
 </style>
 </head>
 <body>
 <main aria-label="辞書">
 <section class="controls" aria-label="検索と索引" hidden>
+  <nav class="language-tabs" aria-label="辞書の言語"><button type="button" data-language="ja" aria-pressed="true">日本語<span class="tab-count" id="ja-count">170</span></button><button type="button" data-language="en" aria-pressed="false">English<span class="tab-count" id="en-count">4</span></button></nav>
   <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="query" placeholder="言葉・読み方・意味から検索" aria-label="言葉・読み方・意味から検索" autocomplete="off"><span id="total">全170語</span></label>
   <nav class="index" aria-label="五十音索引"></nav>
   <nav class="filters" aria-label="表示範囲">
@@ -61,6 +90,7 @@ a{color:var(--link);font-size:11px;text-underline-offset:2px}
     <button type="button" id="reset-order" hidden>五十音順に戻す</button>
     <span id="status" aria-live="polite" role="status"></span>
   </nav>
+  <p id="speech-status" class="speech-status" role="status" hidden></p>
 </section>
 <div class="entries">
 <article data-group="あ" data-recent="0"><div class="entry-head"><h2>アイビーリーグ</h2><p class="reading">アイビーリーグ</p></div><div class="details"><p>米国北東部の8私立大学からなる大学スポーツ連盟。ハーバード、イェール、プリンストン、コロンビア、ペンシルベニア、ブラウン、ダートマス、コーネル。</p><a href="https://ja.wikipedia.org/wiki/Special:Search?search=%E3%82%A2%E3%82%A4%E3%83%93%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%B0" rel="noopener noreferrer" target="_blank">Wikipedia ↗</a></div></article>
@@ -236,35 +266,209 @@ a{color:var(--link);font-size:11px;text-underline-offset:2px}
 <p id="empty" hidden>一致する言葉がありません。</p>
 </div>
 </main>
+<script type="application/json" id="english-data">
+[
+  {
+    "terms": [
+      {
+        "text": "chops",
+        "meaning": "骨付きの切り身肉（食べ物）。単数形は chop。",
+        "links": [
+          [
+            "辞書",
+            "https://dictionary.cambridge.org/dictionary/english/chop"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "We had pork chops for dinner.",
+        "ja": "夕食に骨付き豚肉を食べた。"
+      },
+      {
+        "en": "I'd like the lamb chops, please.",
+        "ja": "ラムチョップをお願いします。"
+      }
+    ],
+    "recent": true
+  },
+  {
+    "terms": [
+      {
+        "text": "dosa",
+        "meaning": "ドーサ。米と豆を発酵させた生地を薄く焼く南インドの料理。",
+        "links": [
+          [
+            "Wikipedia",
+            "https://en.wikipedia.org/wiki/Dosa_(food)"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I ordered a masala dosa for breakfast.",
+        "ja": "朝食にマサラドーサを注文した。"
+      },
+      {
+        "en": "Dosa is often served with chutney.",
+        "ja": "ドーサはチャツネと一緒に出されることが多い。"
+      }
+    ],
+    "recent": true
+  },
+  {
+    "terms": [
+      {
+        "text": "POV",
+        "speech": "P. O. V.",
+        "meaning": "point of view の略。視点・立場。SNSでは特定の人物や状況の視点を表す。",
+        "links": [
+          [
+            "辞書",
+            "https://dictionary.cambridge.org/dictionary/english/pov"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "The story is told from her point of view.",
+        "ja": "その物語は彼女の視点から語られる。"
+      },
+      {
+        "en": "POV: You're the first person to arrive at work.",
+        "ja": "あなたが職場に一番乗りしたときの視点。"
+      }
+    ],
+    "recent": true
+  },
+  {
+    "terms": [
+      {
+        "text": "UAT (User Acceptance Testing)",
+        "speech": "U. A. T. User Acceptance Testing",
+        "meaning": "ユーザー受入テスト。システムが利用者の要件を満たすか確認するテスト。",
+        "links": [
+          [
+            "Wikipedia",
+            "https://en.wikipedia.org/wiki/Acceptance_testing"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "We need to complete UAT before the release.",
+        "ja": "リリース前にユーザー受入テストを完了させる必要がある。"
+      },
+      {
+        "en": "The users identified several issues during UAT.",
+        "ja": "ユーザー受入テスト中に利用者がいくつかの問題を見つけた。"
+      }
+    ],
+    "recent": true
+  }
+]
+</script>
 <script>
+
 (()=>{
-const root=document.querySelector('main'),entries=root.querySelector('.entries'),articles=[...root.querySelectorAll('article')],q=root.querySelector('#query');
+const root=document.querySelector('main'),entries=root.querySelector('.entries'),ja=[...entries.querySelectorAll('article')],q=root.querySelector('#query');
+const index=root.querySelector('.index'),status=root.querySelector('#status'),total=root.querySelector('#total'),empty=root.querySelector('#empty'),reset=root.querySelector('#reset-order'),recent=root.querySelector('[data-filter=recent]'),speechStatus=root.querySelector('#speech-status');
+const source=JSON.parse(document.getElementById('english-data').textContent);
+const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・、,。()「」]/g,'');
-const searchable=new Map(articles.map(a=>[a,normalize(a.textContent)]));
-const index=root.querySelector('.index'),total=root.querySelector('#status'),empty=root.querySelector('#empty'),reset=root.querySelector('#reset-order');
-let selected='all';
-for(const kana of 'あかさたなはまやらわ'){
-  const n=articles.filter(a=>a.dataset.group===kana).length,button=document.createElement('button');
-  button.type='button';button.dataset.filter=kana;button.disabled=!n;button.setAttribute('aria-label',kana+'行 '+n+'語');
-  const letter=document.createElement('strong');letter.textContent=kana;const count=document.createElement('small');count.textContent=n;button.append(letter,count);index.append(button);
+const speakerSupported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+let utterance=null;
+function speak(text){
+  if(!speakerSupported)return;
+  try{
+    speechSynthesis.cancel();speechStatus.hidden=true;
+    const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.9;
+    const voices=speechSynthesis.getVoices();
+    const voice=voices.find(v=>v.lang.replace('_','-').toLowerCase()==='en-us'&&v.localService)||voices.find(v=>v.lang.replace('_','-').toLowerCase()==='en-us')||voices.find(v=>/^en\b/i.test(v.lang));
+    if(voice){u.voice=voice;u.lang=voice.lang}
+    u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;speechStatus.textContent='音声を再生できませんでした。端末の英語音声設定をご確認ください。';speechStatus.hidden=false};
+    utterance=u;speechSynthesis.speak(u);
+  }catch(e){speechStatus.textContent='音声を再生できませんでした。端末の英語音声設定をご確認ください。';speechStatus.hidden=false}
 }
-const filters=[...root.querySelectorAll('button[data-filter]')];
+function soundButton(text,label,compact=false){
+  const b=make('button','speak'+(compact?' compact':''));b.type='button';b.setAttribute('aria-label',label);b.title=label;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M3 9v6h4l5 4V5L7 9H3 M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12');svg.append(path);b.append(svg);
+  if(!compact)b.append(document.createTextNode('発音'));else b.append(document.createTextNode('音声'));
+  b.disabled=!speakerSupported;b.addEventListener('click',()=>speak(text));return b;
+}
+function englishCard(item){
+  const a=make('article','english-entry');
+  a.dataset.group=[...new Set(item.terms.map(t=>(t.text.match(/[A-Za-z]/)||['#'])[0].toUpperCase()))].join(' ');
+  a.dataset.recent=item.recent?'1':'0';
+  item.terms.forEach(t=>{
+    const section=make('div','term-block'),heading=make('div','entry-head'),word=make('h2','',t.text);word.lang='en';
+    heading.append(word,soundButton(t.speech||t.text,'発音：'+t.text));section.append(heading);
+    const meaning=make('p','translation',t.meaning);
+    (t.links||[]).forEach(([label,url])=>{if(!/^https:\/\//i.test(url))return;const link=make('a','',label+' ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';meaning.append(link)});
+    section.append(meaning);a.append(section);
+  });
+  if(item.note)a.append(make('p','usage-note',item.note));
+  if(item.examples?.length){
+    const list=make('div','example-list');
+    item.examples.forEach(ex=>{const row=make('div','example'),line=make('p','example-en'),sentence=make('span','',ex.en);sentence.lang='en';line.append(sentence,soundButton(ex.speech||ex.en,'例文の音声：'+ex.en,true));row.append(line,make('p','example-ja',ex.ja));list.append(row)});
+    a.append(list);
+  }
+  return a;
+}
+const en=source.slice().sort((a,b)=>a.terms[0].text.localeCompare(b.terms[0].text,'en',{sensitivity:'base'})).map(englishCard);
+const lists={ja,en},state={ja:{selected:'all',query:'',order:ja.slice(),shuffled:false},en:{selected:'all',query:'',order:en.slice(),shuffled:false}};
+const searchable=new Map([...ja,...en].map(a=>[a,normalize(a.textContent)]));
+const tabs=[...root.querySelectorAll('[data-language]')];
+root.querySelector('#ja-count').textContent=ja.length;root.querySelector('#en-count').textContent=en.length;
+let active='ja';
+function inGroup(a,group){return a.dataset.group.split(' ').includes(group)}
 function render(){
-  const term=normalize(q.value),results=articles.filter(a=>term?searchable.get(a).includes(term):selected==='all'||(selected==='recent'?a.dataset.recent==='1':a.dataset.group===selected));
+  const s=state[active],term=normalize(q.value),articles=lists[active],results=articles.filter(a=>term?searchable.get(a).includes(term):s.selected==='all'||(s.selected==='recent'?a.dataset.recent==='1':inGroup(a,s.selected)));
   const visible=new Set(results);articles.forEach(a=>a.hidden=!visible.has(a));
-  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));
-  total.textContent=results.length+'語';empty.hidden=results.length!==0;
+  root.querySelectorAll('button[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===s.selected)));
+  status.textContent=results.length+'件';empty.hidden=results.length!==0;empty.textContent=articles.length?'一致する言葉がありません。':'まだ登録されていません。';
 }
 function toTop(){window.scrollTo({top:0,behavior:'instant'})}
-filters.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;q.value='';render();toTop()}));
-q.addEventListener('input',()=>{selected='all';render()});
 function arrange(order){const fragment=document.createDocumentFragment();order.forEach(a=>fragment.append(a));entries.insertBefore(fragment,empty)}
-root.querySelector('#shuffle').addEventListener('click',()=>{
-  const order=articles.slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-  arrange(order);reset.hidden=false;render();toTop();
+function switchLanguage(lang){
+  state[active].query=q.value;
+  if(speakerSupported)speechSynthesis.cancel();
+  [...ja,...en].forEach(a=>a.remove());active=lang;const articles=lists[active],s=state[active];
+  arrange(s.order);q.value=s.query;index.replaceChildren();
+  const alphabet=active==='ja'?'あかさたなはまやらわ':'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  index.classList.toggle('english-index',active==='en');index.setAttribute('aria-label',active==='ja'?'五十音索引':'アルファベット索引');
+  for(const letter of alphabet){
+    const n=articles.filter(a=>inGroup(a,letter)).length,button=make('button','');button.type='button';button.dataset.filter=letter;button.disabled=!n;button.setAttribute('aria-label',letter+(active==='ja'?'行 ':' ')+n+'件');
+    button.append(make('strong','',letter),make('small','',n));index.append(button);
+  }
+  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.language===active)));
+  const placeholder=active==='ja'?'言葉・読み方・意味から検索':'英語・日本語訳・例文から検索';
+  q.placeholder=placeholder;q.setAttribute('aria-label',placeholder);
+  total.textContent='全'+articles.length+'件';
+  recent.textContent='最近の追加（'+articles.filter(a=>a.dataset.recent==='1').length+'件）';recent.disabled=!articles.some(a=>a.dataset.recent==='1');
+  reset.textContent=active==='ja'?'五十音順に戻す':'ABC順に戻す';reset.hidden=!s.shuffled;
+  speechStatus.hidden=active!=='en'||speakerSupported;
+  if(!speakerSupported)speechStatus.textContent='このブラウザは音声読み上げに対応していません。';
+  render();toTop();
+}
+root.querySelector('.controls').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.language){if(b.dataset.language!==active)switchLanguage(b.dataset.language);return}
+  if(b.dataset.filter){state[active].selected=b.dataset.filter;q.value='';state[active].query='';render();toTop()}
 });
-reset.addEventListener('click',()=>{arrange(articles);reset.hidden=true;render();toTop()});
-root.querySelector('.controls').hidden=false;render();
+q.addEventListener('input',()=>{state[active].selected='all';state[active].query=q.value;render()});
+root.querySelector('#shuffle').addEventListener('click',()=>{
+  const order=lists[active].slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  state[active].order=order;state[active].shuffled=true;arrange(order);reset.hidden=false;render();toTop();
+});
+reset.addEventListener('click',()=>{state[active].order=lists[active].slice();state[active].shuffled=false;arrange(state[active].order);reset.hidden=true;render();toTop()});
+root.querySelector('.controls').hidden=false;
+switchLanguage('ja');
 })();
 </script>
 </body>
